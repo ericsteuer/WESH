@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WESH - Discover Music, Film, Art & Culture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .new-post-animation {
+            animation: slideIn 0.5s ease-out;
+            border-color: #10b981 !important;
+            background: #f0fdf4 !important;
+        }
+        
+        #rules-content {
+            max-height: 1000px;
+            opacity: 1;
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-5xl mx-auto bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden">
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 border-b-4 border-slate-300">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="SEARCH"
+                    class="w-full px-6 py-4 text-lg bg-white/80 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors placeholder-gray-400 mb-6"
+                />
+
+                <div class="flex gap-3">
+                    <button onclick="setViewMode('categories')" id="btn-categories" class="px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-blue-600 text-white shadow-lg transform scale-105">
+                        Categories
+                    </button>
+                    <button onclick="setViewMode('posters')" id="btn-posters" class="px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-white/60 text-gray-700 hover:bg-white/80 hover:shadow-md">
+                        Posters
+                    </button>
+                    <button onclick="setViewMode('tags')" id="btn-tags" class="px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-white/60 text-gray-700 hover:bg-white/80 hover:shadow-md">
+                        Tags
+                    </button>
+                    <button onclick="setViewMode('date')" id="btn-date" class="px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-white/60 text-gray-700 hover:bg-white/80 hover:shadow-md">
+                        Date
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+                <!-- Create New Topic Button -->
+                <div class="flex justify-end">
+                    <button onclick="showCreateTopic()" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all transform hover:scale-105">
+                        + Create New Topic
+                    </button>
+                </div>
+
+                <!-- Rules Section -->
+                <section>
+                    <div 
+                        onclick="toggleRules()"
+                        class="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity mb-4"
+                    >
+                        <h2 class="text-2xl font-bold text-gray-800">RULES / NORMS</h2>
+                        <svg 
+                            id="rules-chevron" 
+                            xmlns="http://www.w3.org/2000/svg" 
+                            class="h-6 w-6 text-gray-600 transform transition-transform duration-300" 
+                            fill="none" 
+                            viewBox="0 0 24 24" 
+                            stroke="currentColor"
+                        >
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                    <div id="rules-content" class="bg-gray-100 border border-gray-300 rounded-xl overflow-hidden transition-all duration-300">
+                        <div class="px-6 py-4 hover:bg-gray-200 transition-colors cursor-pointer border-b border-gray-200">
+                            <div class="font-semibold text-gray-800">Share context, not just links</div>
+                            <div class="text-sm text-gray-600 mt-1">Explain why something matters, what drew you to it, and what makes it worth discussing.</div>
+                        </div>
+                        <div class="px-6 py-4 hover:bg-gray-200 transition-colors cursor-pointer border-b border-gray-200">
+                            <div class="font-semibold text-gray-800">Slow down and engage</div>
+                            <div class="text-sm text-gray-600 mt-1">This isn't Twitter. Take time to read, think, and respond thoughtfully.</div>
+                        </div>
+                        <div class="px-6 py-4 hover:bg-gray-200 transition-colors cursor-pointer border-b border-gray-200">
+                            <div class="font-semibold text-gray-800">Respect different perspectives</div>
+                            <div class="text-sm text-gray-600 mt-1">Disagreement is fine, but keep it constructive. We're here to learn from each other.</div>
+                        </div>
+                        <div class="px-6 py-4 hover:bg-gray-200 transition-colors cursor-pointer border-b border-gray-200">
+                            <div class="font-semibold text-gray-800">No self-promotion spam</div>
+                            <div class="text-sm text-gray-600 mt-1">Sharing your work is okay if you're an active member. Drive-by promotion isn't.</div>
+                        </div>
+                        <div class="px-6 py-4 hover:bg-gray-200 transition-colors cursor-pointer">
+                            <div class="font-semibold text-gray-800">Contact for Support Help</div>
+                            <div class="text-sm text-gray-600 mt-1">Reach out to moderators for any questions or issues.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Anchored Topics -->
+                <section>
+                    <h2 class="text-2xl font-bold text-white bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 rounded-t-xl">
+                        Anchored Topics
+                    </h2>
+                    <div class="bg-white border-2 border-blue-500 rounded-b-xl overflow-hidden">
+                        <a onclick="showTopic(0)" class="flex items-center justify-between px-6 py-5 hover:bg-blue-50 transition-colors bg-amber-50/40 border-b border-gray-200 cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl">📌</span>
+                                <span class="text-lg font-semibold text-gray-800">Music Discovery & Discussion</span>
+                            </div>
+                            <span class="text-blue-600 font-medium flex items-center gap-2">
+                                Anchored
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a onclick="showTopic(1)" class="flex items-center justify-between px-6 py-5 hover:bg-blue-50 transition-colors bg-amber-100/30 border-b border-gray-200 cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl">📌</span>
+                                <span class="text-lg font-semibold text-gray-800">Film & Cinema Deep Dives</span>
+                            </div>
+                            <span class="text-blue-600 font-medium flex items-center gap-2">
+                                Anchored
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a onclick="showTopic(2)" class="flex items-center justify-between px-6 py-5 hover:bg-blue-50 transition-colors bg-amber-50/40 cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl">📌</span>
+                                <span class="text-lg font-semibold text-gray-800">Art, Culture & Creative Practice</span>
+                            </div>
+                            <span class="text-blue-600 font-medium flex items-center gap-2">
+                                Anchored
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Non-Anchored Topics -->
+                <section>
+                    <h2 class="text-2xl font-bold text-white bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 rounded-t-xl">
+                        Non-anchored Topics
+                    </h2>
+                    <div class="bg-blue-100/30 border-2 border-blue-500 rounded-b-xl overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-blue-200/50 border-b-2 border-blue-300">
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700 uppercase tracking-wider">Topic</th>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700 uppercase tracking-wider">Post Creator</th>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700 uppercase tracking-wider">Last Post</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topicsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Best Of Section -->
+                <section>
+                    <div onclick="showBestOf()" class="bg-gradient-to-r from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl px-6 py-5 hover:shadow-lg transition-shadow cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">⭐</span>
+                                <span class="text-xl font-bold text-gray-800">BEST OF/FAVES</span>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600 group-hover:text-gray-800 transition-colors" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wiki Guides Section -->
+                <section>
+                    <div onclick="showWiki()" class="bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 rounded-xl px-6 py-5 hover:shadow-lg transition-shadow cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">📚</span>
+                                <div>
+                                    <span class="text-xl font-bold text-gray-800">WIKI GUIDES</span>
+                                    <span class="text-gray-600 text-sm ml-2">to FAQ and relevant info</span>
+                                </div>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600 group-hover:text-gray-800 transition-colors" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- TOPIC DETAIL PAGE -->
+        <div id="topic-page" class="page">
+            <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 border-b-4 border-slate-300">
+                <button onclick="goHome()" class="text-blue-600 hover:text-blue-800 font-medium mb-4 inline-flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Back to Forum
+                </button>
+                <h1 id="topic-title" class="text-3xl font-bold text-gray-800 flex items-center gap-3"></h1>
+                <div id="topic-category" class="mt-2"></div>
+            </div>
+
+            <div class="p-8">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-6">
+                    <p class="text-gray-700" id="topic-description"></p>
+                </div>
+
+                <!-- Posts -->
+                <div id="topic-posts" class="space-y-4"></div>
+
+                <!-- Reply Box -->
+                <div class="mt-8 bg-gray-50 border-2 border-gray-300 rounded-xl p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Add Your Thoughts</h3>
+                    <input 
+                        type="text"
+                        id="username-input"
+                        class="w-full px-4 py-2 mb-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                        placeholder="Your username"
+                    />
+                    <div class="relative">
+                        <textarea 
+                            id="post-textarea"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" 
+                            rows="4" 
+                            placeholder="Share your perspective, recommendations, or insights..."
+                            onkeydown="handleTextareaKeydown(event)"></textarea>
+                        <div id="char-count" class="absolute bottom-2 right-2 text-xs text-gray-400">0 characters</div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <button onclick="submitPost()" class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+                            Post Reply
+                        </button>
+                        <div class="flex items-center gap-3">
+                            <span id="post-feedback" class="text-green-600 font-medium hidden">✓ Posted!</span>
+                            <span class="text-xs text-gray-500">Cmd/Ctrl + Enter to post</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEST OF PAGE -->
+        <div id="bestof-page" class="page">
+            <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 border-b-4 border-slate-300">
+                <button onclick="goHome()" class="text-blue-600 hover:text-blue-800 font-medium mb-4 inline-flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Back to Forum
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                    <span class="text-3xl">⭐</span>
+                    Best Of / Faves
+                </h1>
+                <p class="text-gray-600 mt-2">Community-curated collections of the best discussions and recommendations</p>
+            </div>
+
+            <div class="p-8 space-y-4">
+                <div class="bg-white border-2 border-amber-300 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">🎵 Essential Albums of 2025</h3>
+                    <p class="text-gray-600 mb-3">Community-curated list of the year's most important releases across all genres</p>
+                    <div class="text-sm text-gray-500">Last updated: Jan 27, 2026 • 47 contributions</div>
+                </div>
+
+                <div class="bg-white border-2 border-amber-300 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">🎬 Hidden Gem Films</h3>
+                    <p class="text-gray-600 mb-3">Movies that deserve more attention - international, indie, and underseen classics</p>
+                    <div class="text-sm text-gray-500">Last updated: Jan 26, 2026 • 63 contributions</div>
+                </div>
+
+                <div class="bg-white border-2 border-amber-300 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">📚 Books That Changed How We Think</h3>
+                    <p class="text-gray-600 mb-3">Literature recommendations that challenge perspectives and expand horizons</p>
+                    <div class="text-sm text-gray-500">Last updated: Jan 25, 2026 • 34 contributions</div>
+                </div>
+
+                <div class="bg-white border-2 border-amber-300 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">🖼️ Galleries & Exhibitions Worth Traveling For</h3>
+                    <p class="text-gray-600 mb-3">Current and upcoming shows that justify a trip</p>
+                    <div class="text-sm text-gray-500">Last updated: Jan 24, 2026 • 28 contributions</div>
+                </div>
+
+                <div class="bg-white border-2 border-amber-300 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">✍️ Best Music Writing</h3>
+                    <p class="text-gray-600 mb-3">Essays, reviews, and long-form journalism about music that actually gets it</p>
+                    <div class="text-sm text-gray-500">Last updated: Jan 23, 2026 • 41 contributions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CREATE TOPIC PAGE -->
+        <div id="create-topic-page" class="page">
+            <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 border-b-4 border-slate-300">
+                <button onclick="goHome()" class="text-blue-600 hover:text-blue-800 font-medium mb-4 inline-flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Back to Forum
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800">Create New Topic</h1>
+                <p class="text-gray-600 mt-2">Start a new conversation about music, film, art, or culture</p>
+            </div>
+
+            <div class="p-8">
+                <div class="bg-white border-2 border-gray-300 rounded-xl p-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Your Username</label>
+                            <input 
+                                type="text"
+                                id="new-topic-username"
+                                class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                placeholder="Your username"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Topic Title</label>
+                            <input 
+                                type="text"
+                                id="new-topic-title"
+                                class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                placeholder="Give your topic a clear, descriptive title"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                            <select 
+                                id="new-topic-category"
+                                class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                            >
+                                <option value="">Select a category</option>
+                                <option value="Music">Music</option>
+                                <option value="Film">Film</option>
+                                <option value="Art">Art</option>
+                                <option value="Literature">Literature</option>
+                                <option value="Culture">Culture</option>
+                                <option value="Photography">Photography</option>
+                                <option value="Architecture">Architecture</option>
+                                <option value="Theater">Theater</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                            <textarea 
+                                id="new-topic-description"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" 
+                                rows="3"
+                                placeholder="Briefly describe what this topic is about"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Initial Post</label>
+                            <textarea 
+                                id="new-topic-content"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" 
+                                rows="6"
+                                placeholder="Share your thoughts, context, and why this topic matters. Quality over quantity!"></textarea>
+                        </div>
+
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                            <p class="text-sm text-gray-700">
+                                <strong>Remember:</strong> Share context, not just links. Explain why this matters and what makes it worth discussing.
+                            </p>
+                        </div>
+
+                        <div class="flex gap-3 pt-4">
+                            <button onclick="createNewTopic()" class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+                                Create Topic
+                            </button>
+                            <button onclick="goHome()" class="px-8 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIKI PAGE -->
+        <div id="wiki-page" class="page">
+            <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 border-b-4 border-slate-300">
+                <button onclick="goHome()" class="text-blue-600 hover:text-blue-800 font-medium mb-4 inline-flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Back to Forum
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                    <span class="text-3xl">📚</span>
+                    Wiki Guides
+                </h1>
+                <p class="text-gray-600 mt-2">Community knowledge base and FAQ</p>
+            </div>
+
+            <div class="p-8 space-y-4">
+                <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Welcome to WESH</h3>
+                    <div class="prose prose-gray max-w-none">
+                        <p class="text-gray-700 mb-4">WESH is a forum for discovering and discussing music, film, art, and culture without the noise. Here's what makes this space different:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li><strong>Anchored conversations</strong> stay at the top so discussions can deepen over time</li>
+                            <li><strong>Context over volume</strong> - explain why something matters, not just what it is</li>
+                            <li><strong>Search works</strong> - find conversations later, not just see them briefly</li>
+                            <li><strong>Small community feel</strong> - like a Discord server, not a public forum</li>
+                            <li><strong>Thoughtful engagement</strong> - quality over quantity, always</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">How to Contribute Quality Posts</h3>
+                    <div class="prose prose-gray max-w-none">
+                        <p class="text-gray-700 mb-4">Quality over quantity. Context over hot takes. Here's how to make valuable contributions:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li><strong>Share the why:</strong> Don't just drop a link. Explain what drew you to it and what makes it worth discussing</li>
+                            <li><strong>Add context:</strong> Historical background, related works, personal experience - help others understand</li>
+                            <li><strong>Ask questions:</strong> Spark discussion by being genuinely curious</li>
+                            <li><strong>Build on others:</strong> Respond thoughtfully to what people share</li>
+                            <li><strong>Take your time:</strong> This isn't Twitter. Read carefully, think before posting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Finding Great Discussions</h3>
+                    <div class="prose prose-gray max-w-none">
+                        <p class="text-gray-700 mb-4">Tips for discovering and navigating conversations:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li><strong>Search works:</strong> Use the search bar to find topics, creators, or categories</li>
+                            <li><strong>Anchored topics:</strong> Start here for ongoing, deeper discussions</li>
+                            <li><strong>View modes:</strong> Sort by categories, posters, tags, or date to find what you're looking for</li>
+                            <li><strong>Best Of/Faves:</strong> Community-curated highlights of the best content</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-blue-300 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Community Etiquette</h3>
+                    <div class="prose prose-gray max-w-none">
+                        <p class="text-gray-700 mb-4">Social norms that keep this space thoughtful:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li><strong>Read before you post:</strong> Check if the conversation already exists</li>
+                            <li><strong>Engage before you criticize:</strong> Build trust through positive contributions first</li>
+                            <li><strong>Share what excites you:</strong> Enthusiasm is contagious</li>
+                            <li><strong>Respect different tastes:</strong> "Not for me" is fine, but explain why constructively</li>
+                            <li><strong>Give credit:</strong> If you learned something from someone here, mention them</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data
+        const allTopics = [
+            { 
+                id: 0, 
+                title: 'Music Discovery & Discussion', 
+                creator: 'Community', 
+                date: 'Ongoing', 
+                category: 'Music', 
+                isAnchored: true,
+                description: 'A permanent space for discovering and discussing music across all genres. Share what you\'re listening to, ask for recommendations, and explore new sounds together.',
+                posts: [
+                    { author: 'musiclover42', date: 'Jan 27', content: 'Just discovered the album "Ants From Up There" by Black Country, New Road. The orchestration is incredible - strings, horns, everything blending together. Anyone else obsessed with this?' },
+                    { author: 'rhythmkeeper', date: 'Jan 27', content: 'Yes! That album is a masterpiece. If you like that, check out black midi\'s "Cavalcade". Similar experimental energy but heavier.' },
+                    { author: 'soundseeker', date: 'Jan 26', content: 'For those into ambient: William Basinski\'s "Disintegration Loops" has been on repeat. Perfect for deep work.' }
+                ]
+            },
+            { 
+                id: 1, 
+                title: 'Film & Cinema Deep Dives', 
+                creator: 'Community', 
+                date: 'Ongoing', 
+                category: 'Film', 
+                isAnchored: true,
+                description: 'Explore cinema beyond the mainstream. Discuss directors, movements, hidden gems, and what makes great filmmaking.',
+                posts: [
+                    { author: 'cinephile', date: 'Jan 27', content: 'Just rewatched Tarkovsky\'s "Stalker" for the third time. Still finding new layers. The pacing forces you to slow down and really observe.' },
+                    { author: 'indiefilm_fan', date: 'Jan 27', content: 'Tarkovsky is the master of cinematic meditation. Have you seen "Mirror"? Even more challenging but incredibly rewarding.' },
+                    { author: 'seoul_cinema', date: 'Jan 26', content: 'Speaking of slow cinema - Lee Chang-dong\'s "Burning" deserves more attention. Psychological thriller that unfolds like a mystery novel.' }
+                ]
+            },
+            { 
+                id: 2, 
+                title: 'Art, Culture & Creative Practice', 
+                creator: 'Community', 
+                date: 'Ongoing', 
+                category: 'Art', 
+                isAnchored: true,
+                description: 'Contemporary art, cultural criticism, photography, design, and creative practice. What\'s being made now that matters?',
+                posts: [
+                    { author: 'artscout', date: 'Jan 27', content: 'Visited a new gallery in Brooklyn showing digital glitch art. Artists are using corrupted JPEGs as a medium. Fascinating commentary on digital decay.' },
+                    { author: 'artcritic_jane', date: 'Jan 26', content: 'Hito Steyerl has been doing this for years with video corruption. Check out "How Not to Be Seen: A Fucking Didactic Educational .MOV File"' },
+                    { author: 'lens_wanderer', date: 'Jan 26', content: 'On street photography: Joel Meyerowitz\'s early work in color still feels radical. Changed what we think documentary photography can be.' }
+                ]
+            },
+            { id: 3, title: 'Obscure Jazz Records Worth Finding', creator: 'musiclover42', date: '1/25/2026', category: 'Music', description: 'Deep cuts and hidden gems in jazz that deserve more attention. Share your finds!' },
+            { id: 4, title: 'French New Wave Directors Beyond Godard', creator: 'cinephile', date: '1/26/2026', category: 'Film', description: 'Agnes Varda, Jacques Demy, and others who shaped the movement' },
+            { id: 5, title: 'Small Galleries Making Big Waves in 2026', creator: 'artscout', date: '1/27/2026', category: 'Art', description: 'Artist-run spaces and independent galleries changing the game' },
+            { id: 6, title: 'Ambient Music for Deep Concentration', creator: 'soundseeker', date: '1/24/2026', category: 'Music', description: 'Music for focus, work, and contemplation' },
+            { id: 7, title: 'Why A24 Films Hit Different', creator: 'indiefilm_fan', date: '1/27/2026', category: 'Film', description: 'What makes their approach to filmmaking unique' },
+            { id: 8, title: 'Afrobeat Evolution: From Fela to Today', creator: 'rhythmkeeper', date: '1/26/2026', category: 'Music', description: 'Tracing the development of Afrobeat across decades' },
+            { id: 9, title: 'Underrated Sci-Fi Novels That Deserve Adaptations', creator: 'booknerd99', date: '1/25/2026', category: 'Literature', description: 'Books that would make incredible films or series' },
+            { id: 10, title: 'Contemporary Artists Challenging Digital Culture', creator: 'artcritic_jane', date: '1/24/2026', category: 'Art', description: 'Artists interrogating technology, surveillance, and the internet' },
+            { id: 11, title: 'Korean Cinema Beyond Parasite', creator: 'seoul_cinema', date: '1/23/2026', category: 'Film', description: 'Essential Korean films that deserve attention' },
+            { id: 12, title: 'Post-Rock Bands That Still Matter', creator: 'explosions_in_sky', date: '1/23/2026', category: 'Music', description: 'Why post-rock hasn\'t lost its power' },
+        ];
+
+        const topics = allTopics.filter(t => !t.isAnchored);
+        let currentViewMode = 'categories';
+        let currentTopicId = null;
+        let rulesExpanded = true;
+
+        // Toggle Rules Section
+        function toggleRules() {
+            const content = document.getElementById('rules-content');
+            const chevron = document.getElementById('rules-chevron');
+            
+            rulesExpanded = !rulesExpanded;
+            
+            if (rulesExpanded) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.style.opacity = '1';
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                content.style.padding = '0';
+                chevron.style.transform = 'rotate(-90deg)';
+            }
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top when changing pages
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            showPage('home-page');
+            currentTopicId = null;
+        }
+
+        function showBestOf() {
+            showPage('bestof-page');
+        }
+
+        function showWiki() {
+            showPage('wiki-page');
+        }
+
+        function showCreateTopic() {
+            // Pre-fill username if stored
+            document.getElementById('new-topic-username').value = localStorage.getItem('wesh-username') || '';
+            
+            // Clear all other fields
+            document.getElementById('new-topic-title').value = '';
+            document.getElementById('new-topic-category').value = '';
+            document.getElementById('new-topic-description').value = '';
+            document.getElementById('new-topic-content').value = '';
+            
+            showPage('create-topic-page');
+        }
+
+        function createNewTopic() {
+            const username = document.getElementById('new-topic-username').value.trim();
+            const title = document.getElementById('new-topic-title').value.trim();
+            const category = document.getElementById('new-topic-category').value;
+            const description = document.getElementById('new-topic-description').value.trim();
+            const content = document.getElementById('new-topic-content').value.trim();
+            
+            // Validation
+            if (!username) {
+                alert('Please enter your username');
+                return;
+            }
+            if (!title) {
+                alert('Please enter a topic title');
+                return;
+            }
+            if (!category) {
+                alert('Please select a category');
+                return;
+            }
+            if (!content) {
+                alert('Please write an initial post');
+                return;
+            }
+            
+            // Save username
+            localStorage.setItem('wesh-username', username);
+            
+            // Create new topic
+            const newTopicId = allTopics.length;
+            const newTopic = {
+                id: newTopicId,
+                title: title,
+                creator: username,
+                date: new Date().toLocaleDateString(),
+                category: category,
+                isAnchored: false,
+                description: description || 'Join the discussion and share your thoughts.',
+                posts: [
+                    {
+                        author: username,
+                        date: 'Just now',
+                        content: content
+                    }
+                ]
+            };
+            
+            // Add to topics arrays
+            allTopics.push(newTopic);
+            topics.push(newTopic);
+            
+            // Refresh the topics table
+            setViewMode(currentViewMode);
+            
+            // Show success message and redirect to the new topic
+            setTimeout(() => {
+                showTopic(newTopicId);
+            }, 100);
+        }
+
+        function renderTopicPosts(topic, highlightLast = false) {
+            const postsHtml = (topic.posts || []).map((post, index) => {
+                const isLast = highlightLast && index === topic.posts.length - 1;
+                return `
+                <div class="border border-gray-200 rounded-lg p-6 bg-white hover:shadow-md transition-shadow ${isLast ? 'new-post-animation' : ''}">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            ${post.author[0].toUpperCase()}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-semibold text-gray-800">${escapeHtml(post.author)}</span>
+                                <span class="text-sm text-gray-500">${post.date}</span>
+                                ${isLast ? '<span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">New</span>' : ''}
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">${escapeHtml(post.content)}</p>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+            
+            document.getElementById('topic-posts').innerHTML = postsHtml || `
+                <div class="text-center py-12 text-gray-400">
+                    <p class="text-lg">No posts yet. Be the first to start the discussion!</p>
+                </div>
+            `;
+        }
+
+        function showTopic(topicId) {
+            currentTopicId = topicId;
+            const topic = allTopics[topicId];
+            
+            document.getElementById('topic-title').innerHTML = `${topic.isAnchored ? '<span class="text-2xl">📌</span>' : ''} ${topic.title}`;
+            document.getElementById('topic-category').innerHTML = topic.category ? 
+                `<span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">${topic.category}</span>` : '';
+            document.getElementById('topic-description').textContent = topic.description || 'Join the discussion and share your thoughts.';
+            
+            // Initialize posts array if it doesn't exist
+            if (!topic.posts) {
+                topic.posts = [];
+            }
+            
+            renderTopicPosts(topic);
+            
+            // Clear form
+            document.getElementById('username-input').value = localStorage.getItem('wesh-username') || '';
+            document.getElementById('post-textarea').value = '';
+            document.getElementById('post-feedback').classList.add('hidden');
+            
+            showPage('topic-page');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function submitPost() {
+            const username = document.getElementById('username-input').value.trim();
+            const content = document.getElementById('post-textarea').value.trim();
+            
+            if (!username) {
+                alert('Please enter your username');
+                return;
+            }
+            
+            if (!content) {
+                alert('Please enter your post content');
+                return;
+            }
+            
+            if (currentTopicId === null) {
+                alert('Error: No topic selected');
+                return;
+            }
+            
+            // Save username for future use
+            localStorage.setItem('wesh-username', username);
+            
+            // Get current date/time
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            
+            // Create new post
+            const newPost = {
+                author: username,
+                date: 'Just now',
+                content: content
+            };
+            
+            // Add post to topic
+            const topic = allTopics[currentTopicId];
+            if (!topic.posts) {
+                topic.posts = [];
+            }
+            topic.posts.push(newPost);
+            
+            // Re-render posts with highlight on new post
+            renderTopicPosts(topic, true);
+            
+            // Clear form
+            document.getElementById('post-textarea').value = '';
+            updateCharCount();
+            
+            // Show feedback
+            const feedback = document.getElementById('post-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 3000);
+            
+            // Scroll to the new post (at the bottom)
+            setTimeout(() => {
+                const postsContainer = document.getElementById('topic-posts');
+                const lastPost = postsContainer.lastElementChild;
+                if (lastPost) {
+                    lastPost.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 100);
+        }
+
+        // Render topics
+        function renderTopics(topicsToRender) {
+            const tbody = document.getElementById('topicsTableBody');
+            
+            if (topicsToRender.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="px-6 py-12 text-center text-gray-400 text-lg">
+                            No topics found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = topicsToRender.map((topic, index) => `
+                <tr class="hover:bg-blue-100/50 transition-colors ${index < topicsToRender.length - 1 ? 'border-b border-gray-200' : ''}">
+                    <td class="px-6 py-4">
+                        <a onclick="showTopic(${topic.id})" class="text-blue-700 hover:text-blue-900 font-medium hover:underline cursor-pointer">
+                            ${topic.title}
+                        </a>
+                        ${topic.category ? `<span class="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full">${topic.category}</span>` : ''}
+                    </td>
+                    <td class="px-6 py-4 text-gray-700">${topic.creator}</td>
+                    <td class="px-6 py-4 text-gray-600 text-sm">${topic.date}</td>
+                </tr>
+            `).join('');
+        }
+
+        // View mode switcher
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const buttons = ['categories', 'posters', 'tags', 'date'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`btn-${btn}`);
+                if (btn === mode) {
+                    element.className = 'px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-blue-600 text-white shadow-lg transform scale-105';
+                } else {
+                    element.className = 'px-8 py-3 rounded-xl font-semibold text-lg transition-all bg-white/60 text-gray-700 hover:bg-white/80 hover:shadow-md';
+                }
+            });
+
+            let sortedTopics = [...topics];
+            switch(mode) {
+                case 'date':
+                    sortedTopics.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'categories':
+                    sortedTopics.sort((a, b) => (a.category || '').localeCompare(b.category || ''));
+                    break;
+                case 'posters':
+                    sortedTopics.sort((a, b) => a.creator.localeCompare(b.creator));
+                    break;
+                case 'tags':
+                    sortedTopics.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+            }
+            renderTopics(sortedTopics);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                setViewMode(currentViewMode);
+                return;
+            }
+
+            const filtered = topics.filter(topic => 
+                topic.title.toLowerCase().includes(searchTerm) ||
+                topic.creator.toLowerCase().includes(searchTerm) ||
+                (topic.category && topic.category.toLowerCase().includes(searchTerm))
+            );
+
+            if (filtered.length === 0) {
+                const tbody = document.getElementById('topicsTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="px-6 py-12 text-center text-gray-400 text-lg">
+                            No topics found matching "${searchTerm}"
+                        </td>
+                    </tr>
+                `;
+            } else {
+                renderTopics(filtered);
+            }
+        });
+
+        // Keyboard shortcuts and character counter
+        function handleTextareaKeydown(event) {
+            // Update character count
+            updateCharCount();
+            
+            // Cmd/Ctrl + Enter to submit
+            if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+                event.preventDefault();
+                submitPost();
+            }
+        }
+
+        function updateCharCount() {
+            const textarea = document.getElementById('post-textarea');
+            const charCount = document.getElementById('char-count');
+            if (textarea && charCount) {
+                const length = textarea.value.length;
+                charCount.textContent = `${length} character${length !== 1 ? 's' : ''}`;
+            }
+        }
+
+        // Add event listener for character count
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.getElementById('post-textarea');
+            if (textarea) {
+                textarea.addEventListener('input', updateCharCount);
+            }
+        });
+
+        // Initialize
+        renderTopics(topics);
+    </script>
+</body>
+</html>
